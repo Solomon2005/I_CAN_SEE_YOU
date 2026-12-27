@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="TaskFlow section 12" tests="129" failures="0" skipped="0">
+  <testcase classname="AUTH" name="AUTH-01" />
+  <testcase classname="AUTH" name="AUTH-02" />
+  <testcase classname="AUTH" name="AUTH-03" />
+  <testcase classname="AUTH" name="AUTH-04" />
+  <testcase classname="AUTH" name="AUTH-05" />
+  <testcase classname="AUTH" name="AUTH-06" />
+  <testcase classname="AUTH" name="AUTH-07" />
+  <testcase classname="AUTH" name="AUTH-08" />
+  <testcase classname="AUTH" name="AUTH-09" />
+  <testcase classname="AUTH" name="AUTH-10" />
+  <testcase classname="AUTH" name="AUTH-11" />
+  <testcase classname="AUTH" name="AUTH-12" />
+  <testcase classname="AUTH" name="AUTH-13" />
+  <testcase classname="AUTH" name="AUTH-14" />
+  <testcase classname="AUTH" name="AUTH-15*" />
+  <testcase classname="AUTH" name="AUTH-16" />
+  <testcase classname="AUTH" name="AUTH-17" />
+  <testcase classname="AUTH" name="AUTH-18*" />
+  <testcase classname="USR" name="USR-01" />
+  <testcase classname="USR" name="USR-02" />
+  <testcase classname="USR" name="USR-03" />
+  <testcase classname="USR" name="USR-04" />
+  <testcase classname="USR" name="USR-05" />
+  <testcase classname="USR" name="USR-06*" />
+  <testcase classname="USR" name="USR-07" />
+  <testcase classname="USR" name="USR-08" />
+  <testcase classname="USR" name="USR-09" />
+  <testcase classname="USR" name="USR-10" />
+  <testcase classname="USR" name="USR-11" />
+  <testcase classname="PRJ" name="PRJ-01" />
+  <testcase classname="PRJ" name="PRJ-02" />
+  <testcase classname="PRJ" name="PRJ-03" />
+  <testcase classname="PRJ" name="PRJ-04" />
+  <testcase classname="PRJ" name="PRJ-05" />
+  <testcase classname="PRJ" name="PRJ-06" />
+  <testcase classname="PRJ" name="PRJ-07" />
+  <testcase classname="PRJ" name="PRJ-08" />
+  <testcase classname="PRJ" name="PRJ-09" />
+  <testcase classname="PRJ" name="PRJ-10" />
+  <testcase classname="PRJ" name="PRJ-11" />
+  <testcase classname="PRJ" name="PRJ-12" />
+  <testcase classname="PRJ" name="PRJ-13" />
+  <testcase classname="PRJ" name="PRJ-14" />
+  <testcase classname="PRJ" name="PRJ-15" />
+  <testcase classname="PRJ" name="PRJ-16" />
+  <testcase classname="MEM" name="MEM-01" />
+  <testcase classname="MEM" name="MEM-02" />
+  <testcase classname="MEM" name="MEM-03" />
+  <testcase classname="MEM" name="MEM-04" />
+  <testcase classname="MEM" name="MEM-05" />
+  <testcase classname="MEM" name="MEM-06" />
+  <testcase classname="MEM" name="MEM-07" />
+  <testcase classname="MEM" name="MEM-08" />
+  <testcase classname="MEM" name="MEM-09" />
+  <testcase classname="MEM" name="MEM-10" />
+  <testcase classname="MEM" name="MEM-11" />
+  <testcase classname="MEM" name="MEM-12*" />
+  <testcase classname="TSK" name="TSK-01" />
+  <testcase classname="TSK" name="TSK-02" />
+  <testcase classname="TSK" name="TSK-03" />
+  <testcase classname="TSK" name="TSK-04" />
+  <testcase classname="TSK" name="TSK-05" />
+  <testcase classname="TSK" name="TSK-06" />
+  <testcase classname="TSK" name="TSK-07" />
+  <testcase classname="TSK" name="TSK-08" />
+  <testcase classname="TSK" name="TSK-09" />
+  <testcase classname="TSK" name="TSK-10" />
+  <testcase classname="TSK" name="TSK-11" />
+  <testcase classname="TSK" name="TSK-12" />
+  <testcase classname="TSK" name="TSK-13" />
+  <testcase classname="TSK" name="TSK-14*" />
+  <testcase classname="TSK" name="TSK-15" />
+  <testcase classname="TSK" name="TSK-16" />
+  <testcase classname="TSK" name="TSK-17" />
+  <testcase classname="TSK" name="TSK-18" />
+  <testcase classname="TSK" name="TSK-19" />
+  <testcase classname="TSK" name="TSK-20" />
+  <testcase classname="TSK" name="TSK-21" />
+  <testcase classname="TSK" name="TSK-22" />
+  <testcase classname="TSK" name="TSK-23" />
+  <testcase classname="TSK" name="TSK-24" />
+  <testcase classname="TSK" name="TSK-25" />
+  <testcase classname="LST" name="LST-01" />
+  <testcase classname="LST" name="LST-02" />
+  <testcase classname="LST" name="LST-03" />
+  <testcase classname="LST" name="LST-04" />
+  <testcase classname="LST" name="LST-05" />
+  <testcase classname="LST" name="LST-06" />
+  <testcase classname="LST" name="LST-07" />
+  <testcase classname="LST" name="LST-08" />
+  <testcase classname="LST" name="LST-09" />
+  <testcase classname="LST" name="LST-10" />
+  <testcase classname="LST" name="LST-11" />
+  <testcase classname="LST" name="LST-12" />
+  <testcase classname="LST" name="LST-13" />
+  <testcase classname="LST" name="LST-14" />
+  <testcase classname="LST" name="LST-15*">
+    <system-out>SQL statements: 3
+p95: 57.35 ms</system-out>
+  </testcase>
+  <testcase classname="LST" name="LST-16*">
+    <system-out>SQL statements: 3
+p95: 57.35 ms</system-out>
+  </testcase>
+  <testcase classname="CMT" name="CMT-01" />
+  <testcase classname="CMT" name="CMT-02" />
+  <testcase classname="CMT" name="CMT-03" />
+  <testcase classname="CMT" name="CMT-04" />
+  <testcase classname="CMT" name="CMT-05" />
+  <testcase classname="CMT" name="CMT-06" />
+  <testcase classname="CMT" name="CMT-07" />
+  <testcase classname="CMT" name="CMT-08" />
+  <testcase classname="CMT" name="CMT-09" />
+  <testcase classname="CMT" name="CMT-10" />
+  <testcase classname="CMT" name="CMT-11" />
+  <testcase classname="CMT" name="CMT-12" />
+  <testcase classname="ERR" name="ERR-01" />
+  <testcase classname="ERR" name="ERR-02" />
+  <testcase classname="ERR" name="ERR-03" />
+  <testcase classname="ERR" name="ERR-04" />
+  <testcase classname="ERR" name="ERR-05" />
+  <testcase classname="SEC" name="SEC-01" />
+  <testcase classname="SEC" name="SEC-02" />
+  <testcase classname="SEC" name="SEC-03" />
+  <testcase classname="SEC" name="SEC-04" />
+  <testcase classname="SEC" name="SEC-05" />
+  <testcase classname="SEC" name="SEC-06" />
+  <testcase classname="NFR" name="NFR-01" />
+  <testcase classname="NFR" name="NFR-02" />
+  <testcase classname="NFR" name="NFR-03" />
+  <testcase classname="NFR" name="NFR-04">
+    <system-out>JSON logs: 1500, HTTP: 1469</system-out>
+  </testcase>
+  <testcase classname="NFR" name="NFR-05" time="49.86">
+    <system-out>Docker Compose version v5.8.1
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          0         0         0B        0B
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+Health probe attempts: 30
+{"status":"ok"}
+Compose 40.36 s, HTTP 46.46 s
+
+Docker Compose version v5.8.1
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          0         0         0B        0B
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+Health probe attempts: 34
+{"status":"ok"}
+Compose 42.90 s, HTTP 49.86 s
+</system-out>
+  </testcase>
+  <testcase classname="NFR" name="NFR-06" />
+  <testcase classname="NFR" name="NFR-07*" />
+  <testcase classname="NFR" name="NFR-08">
+    <system-out>LINE: 86.74%
+INSTRUCTION: 85.17%</system-out>
+  </testcase>
+</testsuite>
