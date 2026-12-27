@@ -1,0 +1,62 @@
+services:
+  init-password:
+    # BuildKit can fetch this layer alongside PostgreSQL and the Java images.
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM alpine:3.23
+    user: "0"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if [ ! -s /credentials/spring.datasource.password ]; then
+          umask 077
+          head -c 36 /dev/urandom | base64 | tr -d '\n' > /credentials/new
+          chmod 444 /credentials/new
+          mv /credentials/new /credentials/spring.datasource.password
+        fi
+        if [ ! -s /credentials/taskflow.jwt-key ]; then
+          umask 077
+          head -c 48 /dev/urandom | base64 | tr -d '\n' > /credentials/key.tmp
+          chmod 444 /credentials/key.tmp
+          mv /credentials/key.tmp /credentials/taskflow.jwt-key
+        fi
+    volumes:
+      - credentials:/credentials
+  db:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM postgres:16-alpine
+    depends_on:
+      init-password:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-taskflow}
+      POSTGRES_USER: ${POSTGRES_USER:-taskflow}
+      POSTGRES_PASSWORD_FILE: /credentials/spring.datasource.password
+    volumes:
+      - credentials:/credentials:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-taskflow}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-taskflow}
+      SPRING_CONFIG_IMPORT: configtree:/credentials/
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    volumes:
+      - credentials:/credentials:ro
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+volumes:
+  credentials:
+  pgdata:
