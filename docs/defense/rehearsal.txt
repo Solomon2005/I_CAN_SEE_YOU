@@ -1,0 +1,36 @@
+1. Готовность сервера и вход двух пользователей
+GET    /health/ready  →  200
+POST   /auth/register  →  201
+POST   /auth/login  →  200
+POST   /auth/register  →  201
+POST   /auth/login  →  200
+POST   /projects  →  201
+
+2. Михаил вне проекта, затем получает роль viewer
+GET    /projects/e22123dd-903d-49e5-ba9c-89070aac8668  →  404 not_found
+POST   /projects/e22123dd-903d-49e5-ba9c-89070aac8668/members  →  201
+GET    /projects/e22123dd-903d-49e5-ba9c-89070aac8668  →  200
+POST   /projects/e22123dd-903d-49e5-ba9c-89070aac8668/tasks  →  403 forbidden
+
+3. Ирина меняет роль Михаила на member. Он создаёт задачу
+PATCH  /projects/e22123dd-903d-49e5-ba9c-89070aac8668/members/3cfd7808-9b32-45b8-90df-7b51e1e2ea3b  →  200
+POST   /projects/e22123dd-903d-49e5-ba9c-89070aac8668/tasks  →  201
+Первая версия 1 Проверить сборку todo
+
+4. Два клиента изменяют одну версию. Вторая запись отклоняется
+GET    /tasks/788ed207-1ac5-48df-a3a0-078aeaa18b4e  →  200
+PATCH  /tasks/788ed207-1ac5-48df-a3a0-078aeaa18b4e  →  200
+Сохранена версия 2 in_progress
+PATCH  /tasks/788ed207-1ac5-48df-a3a0-078aeaa18b4e  →  409 version_conflict
+GET    /tasks/788ed207-1ac5-48df-a3a0-078aeaa18b4e  →  200
+После конфликта 2 Проверить сборку in_progress
+
+5. Обсуждение и завершение задачи
+POST   /tasks/788ed207-1ac5-48df-a3a0-078aeaa18b4e/comments  →  201
+PATCH  /tasks/788ed207-1ac5-48df-a3a0-078aeaa18b4e  →  200
+GET    /projects/e22123dd-903d-49e5-ba9c-89070aac8668/tasks?status=done  →  200
+Завершено задач 1
+DELETE /projects/e22123dd-903d-49e5-ba9c-89070aac8668  →  204
+POST   /auth/logout  →  204
+POST   /auth/logout  →  204
+Демонстрация завершена. Проект удалён, два тестовых аккаунта остались в локальной БД.
